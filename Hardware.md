@@ -11,7 +11,8 @@ As a DIY project, all hardware parts of the OMOTE are designed to be easy to sou
 - 3D-printed enclosure
 - M3x5 Screws
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/3fe28a6c-6a4c-4b62-a82b-269320231705)
+![grafik](https://github.com/user-attachments/assets/fe6771fc-730d-4bd4-afc8-de4220cdd303)
+
 
 This Wiki entry describes hardware revision 5. For revision 4, please check out the [earlier state of this entry](https://github.com/CoretechR/OMOTE/wiki/01-Hardware/ca638c4f862029cfbb9012b69cc7ef2b29c91800). 
 
@@ -147,7 +148,8 @@ An infrared receiver enables the OMOTE to scan the signals from other remotes. T
 
 The LIS3DH is a simple accelerometer that measures the orientation of the OMOTE. It is mainly used to detect if the device is moving or stationary. The accelerometer has two interrupt outputs of which one is connected to the ESP32. Via i2c the interrupt settings can be configured, so the LIS3DH wakes the ESP32 when it detects motion. The IC is connected to 3.3V and always on, but it only consumes a few uA of current.
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/2af97bc5-6f2b-4097-8f28-05b6021c7dff)
+![grafik](https://github.com/user-attachments/assets/4ac18d9c-22b1-4374-92a3-9064e9c525d3)
+
 
 ### Display
 
