@@ -2,7 +2,8 @@
 
 The OMOTE is an ESP32-based open source universal remote. Its capacitive 2.8” touchscreen provides an intuitive and snappy user interface for switching devices and settings. In addition to the touchscreen, there are 24 tactile switches. No hub or docking station is required as the remote itself features infrared, Wi-Fi and Bluetooth connectivity. And with its well-optimized power consumption, the OMOTE can run for months on a charge. 
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/be8134c9-3597-4f99-8551-3e41def92f53)
+![image](https://github.com/user-attachments/assets/9e666764-c51c-49a5-829e-36e6010369c4)
+
 
 As a DIY project, all hardware parts of the OMOTE are designed to be easy to source and replicate. The main component is a 2-layer circuit board. Together with a screen and battery, this PCB is mounted inside a 3D-printed enclosure. If you want to build your own OMOTE, you will need the following components: 
 - OMOTE PCB
@@ -11,13 +12,15 @@ As a DIY project, all hardware parts of the OMOTE are designed to be easy to sou
 - 3D-printed enclosure
 - M3x5 Screws
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/3fe28a6c-6a4c-4b62-a82b-269320231705)
+![image](https://github.com/user-attachments/assets/d023842b-44e8-45d9-aea2-0dd37e69e741)
+
 
 # Circuit Board
 
 All the electronic parts of the remote are located on a single 2-layer circuit board. A grid of 24 tactile buttons sits on the top side of the PCB next to its LCD screen. Together, these components make up the user interface for the remote. On the bottom side, an IR LED, IR receiver and a 2,4GHz chip antenna are located at the front of the device. This enables the remote to control devices via infrared, Wi-Fi and Bluetooth. An accelerometer senses when the remote is picked up, so it only uses power during active use. The brain of the remote is an ESP32-PICO-D4 microcontroller, which can be programmed using a USB-C port. The same port is also used for charging the 3.7V LiPo battery.
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/c62cf383-802c-4c10-9e76-573aa10ac663)
+![image](https://github.com/user-attachments/assets/3d9e5190-34e9-4d54-b2cb-2130a31bfd21)
+
 
 ## Electronic Components
 
@@ -31,7 +34,8 @@ The ESP32 is the brain of the OMOTE. It renders the UI, processes user inputs an
 - Wi-Fi 802.11b/g/n
 - Bluetooth 4.2
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/2fc50628-f61d-4324-a9da-50443afebb9f)
+![image](https://github.com/user-attachments/assets/edbbf3e1-1fa0-4409-a275-7a2bddafdab3)
+
 
 #### Sleep Mode
 
@@ -82,13 +86,15 @@ SENSOR_VN|SW_C|Button Matrix Column Input C
 
 The OMOTE uses a USB 2.0 Type C Port. The CC1 and CC2 signals are terminated with 5.1kOhm resistors, signaling that the device is to be supplied by 5V and not using USB PD (power distribution). That way, none of the extra features of USB-C are used and the remote is compatible with any standard USB power supply and computer. The data lines and bus voltage feature ESD protection (using the USBLC6-2). A 500mA resettable fuse protects the PC in case there is a short on the OMOTE PCB. Since the ESP32 has no USB peripheral, a CH340C is implemented as a USB/UART bridge with an AP2112 as its 3.3V supply. The regulator and CH340C are inactive while the device is battery-powered, so their current consumption is not an issue.
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/907b5e8d-2955-4de3-9b40-7b26d0f9bdce)
+![image](https://github.com/user-attachments/assets/69ee571b-0113-4540-bfea-368a7f4af172)
+
 
 ### 3.3V power supply
 
 The ESP32 can be quite power-hungry, especially when communicating wirelessly. That is why Espressif themselves recommend a regulator with at least 500mA. Since the display with a backlight also draws lots of current, the Torex XC6220 with up to 1A was selected for the OMOTE board. Another important feature of this LDO is its ultra-low quiescent current of 8uA. The combination of high output current and low quiescent current makes this LDO special and relatively expensive. For this reason, it is not also used to supply the CH340C. 
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/ff815602-f282-45aa-929b-3b2f9bc21dc9)
+![image](https://github.com/user-attachments/assets/372f907f-0940-4086-bb70-9770716dd716)
+
 
 A MOSFET and Diode make up a simple power path for automatic switching between battery and USB power. If VBUS is present, the MOSFET Q1 is turned off and the battery will not be drained. On battery power, the Diode D1 stops current from supplying the MOSFET base and USB components. That is why a diode with a low leakage current (MBR0520) was selected for D1.
 
@@ -96,7 +102,8 @@ A MOSFET and Diode make up a simple power path for automatic switching between b
 
 A fuel gauge IC (MAx17048G) is used to monitor the battery state of charge. It measures the battery's voltage and uses battery-modeling algorithms to calculate how much juice is left in the battery. The IC ignores transient voltage changes (for example due to the ESP32 powering up and down), which would otherwise make the battery percentage jump up and down. The SOC percentage is returned to the ESP32 via its i2c interface.
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/64fa8e2f-e8b3-4385-b441-88f971ccac1b)
+![image](https://github.com/user-attachments/assets/62a1c21a-4eaa-4566-9a52-28f7666902e4)
+
 
 This feature is only available since board revision 4! Earlier PCBs use one of the ESP32's ADCs for measuring battery voltage which is less accurate.
 
@@ -106,7 +113,8 @@ The DW01A protects the battery against undervoltage, overvoltage and overcurrent
 
 The TP4056 is used as a lithium-ion battery charging IC. Using the resistor R8 it is set to a charging current of ca. 280mA. There are two status outputs for signaling the charging state: CHRG and STDBY. STDBY is connected to an LED. CHRG is connected to the ESP32 to enable USB detection.
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/66cc8eba-1378-48f3-9a0f-9f86ae87ec12)
+![image](https://github.com/user-attachments/assets/39cf4722-8abc-4147-a999-4fb32dbb55bb)
+
 
 Board revisions 3 and earlier use a different charging IC and feature no protection. It is recommended to use batteries with integrated protection (BMS) in any case. LiPo batteries are dangerous, even when they are small!
 
@@ -114,31 +122,36 @@ Board revisions 3 and earlier use a different charging IC and feature no protect
 
 Because the ESP32 has very few GPIO pins, not every button can simply have its own GPIO pin. Instead, the 24 buttons are laid out in a grid of 5 rows and 5 columns for a total of 10 GPIO pins needed. The row pins (1-5) are outputs and the column pins are inputs. By turning on one row after the other, the ESP32 can recognize when a column pin is high and thus locate every individual key press. During active use, the buttons are scanned continuously. During deep sleep, all rows are turned on and all the column pins are configured as wakeup sources. When any key is pressed, one of the column pins goes high and the remote wakes up. With the ext1 wakeup only a transition from low to high can wake up the ESP32. That is why the entire button grid is configured to be active high with hardware pull-down resistors.
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/20f06213-5ca7-4e75-b99f-6eab78667ba6)
+![image](https://github.com/user-attachments/assets/69d2237e-915b-489f-aad6-a675e23c702c)
+
 
 ### IR LED
 
 The infrared LED is powered by 3.3V and controlled by the ESP32 via MOSFET. IR LEDs are designed to be very bright for a short time. That is why the current is only limited by a 3.3Ohm resistor. Some Commercial remotes even use their LEDs without any current limiting resistor. Then the battery is the only limiting factor. As long as the IR library is correctly used with OMOTE, the LED will not get damaged. But the LED should not be turned on outside the library or it could get destroyed. Because infrared light is not visible to the human eye, a second LED (D5) is placed nearby on the PCB for visual feedback.
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/dc84462b-6ae3-4244-b349-19d294170875)
+![image](https://github.com/user-attachments/assets/51a830f4-04c9-4507-a5b2-3386295ff195)
+
 
 ### IR Receiver
 
 An infrared receiver enables the OMOTE to scan the signals from other remotes. The TSSP77038 is an IC that integrates a photodiode and a demodulator for 38kHz signals. This makes it easy to read IR signals with the ESP32 using a single GPIO. Because the receiver has no low-power mode it is directly powered by a second GPIO of the ESP32. 
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/27123bc4-be49-4c0d-9221-c9d11563f85d)
+![image](https://github.com/user-attachments/assets/ab32f9b3-0f2c-448d-8b16-264bf3a8e965)
+
 
 ### Accelerometer
 
 The LIS3DH is a simple accelerometer that measures the orientation of the OMOTE. It is mainly used to detect if the device is moving or stationary. The accelerometer has two interrupt outputs of which one is connected to the ESP32. Via i2c the interrupt settings can be configured, so the LIS3DH wakes the ESP32 when it detects motion. The IC is connected to 3.3V and always on, but it only consumes a few uA of current.
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/2af97bc5-6f2b-4097-8f28-05b6021c7dff)
+![image](https://github.com/user-attachments/assets/6f7ebd17-4e12-4337-b2e2-3dd6608ad007)
+
 
 ### Display
 
 The display is one component, but it actually consists of three parts: a liquid crystal screen, a touchscreen and an LED backlight. The backlight can be turned on and off by the ESP32 using a MOSFET. Using PWM, the ESP32 can adjust the brightness of the display. Four 10 Ohm resistors limit the current to the backlight LEDs. The touchscreen controller communicates with the ESP32 via i2c. Since the interrupt output is not connected, it needs to be polled continuously. The LCD itself is connected to the ESP32 via SPI.
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/332197c3-3286-40b7-924e-e366bd288430)
+![image](https://github.com/user-attachments/assets/a14a6187-1c27-4b24-b4da-3aa7384557fd)
+
 
 Both the display and the touchscreen need to be turned off during standby because they draw too much power. This is done by switching their power supply off with a MOSFET controlled by the ESP32. This also turns off the 3.3V supply to the i2c pull-up resistors as they leak some current to the touchscreen controller. The side effect of this is, that all other i2c devices on the board cannot be used while the display is powered off.
 
@@ -146,7 +159,8 @@ Both the display and the touchscreen need to be turned off during standby becaus
 
 The OMOTE is powered by a 3.7V lithium-ion battery. From board revision 4, integrated protection against under- and overvoltage, as well as overcurrent is built in. Nevertheless, it is recommended to use batteries with integrated protection (BMS). From the battery voltage, a low drop regulator creates 3.3V, which is used to supply the accelerometer and ESP32. The IR receiver, display and backlight can be switched on and off by the ESP32 using MOSFETs (or in the case of the IR receiver by directly powering the IC from a GPIO). If a USB cable is inserted and 5V is present, the board will automatically be powered from USB and the battery will be charged. A 500mA resettable PTC fuse protects the USB input against overcurrent.
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/3ab4eceb-6bf6-49f2-83cc-307ccc225ba3)
+![image](https://github.com/user-attachments/assets/725411cd-3fb2-49bf-91cd-61ebfb71951a)
+
 
 The ESP32 and the illuminated screen consume up to 240 mA, which means that even a 2000 mAh battery will only last a few hours. To still achieve a long battery life, the OMOTE has to cleverly save power in standby mode. This is achieved through various measures:
 - The device is automatically switched off as soon as it is no longer moved.
