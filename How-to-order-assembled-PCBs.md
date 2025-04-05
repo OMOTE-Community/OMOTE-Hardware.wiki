@@ -2,26 +2,29 @@ OMOTE is an open-source DIY project and is currently not officially for sale. Ho
 
 ### 1. PCB Specifications
 
-Go to https://cart.jlcpcb.com/quote and upload the file [gerber.zip](https://github.com/CoretechR/OMOTE/blob/main/PCB/production/gerber.zip). After uploading, the website will show a preview. Layers and dimensions are automatically selected. You can choose the number of PCBs in steps of five. The PCB thickness should be left at 1.6mm or else the 3D-printed case won't fit right. The solder mask color can be chosen freely and only affects the manufacturing time slightly. For the surface, you can choose between HASL (tin) and ENIG (gold). ENIG is more expensive and gives the PCBs an even, gold surface. HASL is the budget option, but should also work fine in this case. Optionally you can have the JLCPCB order number remoted from the board. 
+Go to https://cart.jlcpcb.com/quote and upload the file [gerber.zip](https://github.com/OMOTE-Community/OMOTE-Hardware/blob/main/PCB/production/gerber.zip). After uploading, the website will show a preview. Layers and dimensions are automatically selected. You can choose the number of PCBs in steps of five. The PCB thickness should be left at 1.6mm or else the 3D-printed case won't fit right. The solder mask color can be chosen freely and only affects the manufacturing time slightly. For the surface, you can choose between HASL (tin) and ENIG (gold). ENIG is more expensive and gives the PCBs an even, gold surface. HASL is the budget option, but should also work fine in this case. Optionally you can have the JLCPCB order number remoted from the board. 
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/9bc2a864-b475-4bc0-b704-f2ac53b65507)
+![grafik](https://github.com/user-attachments/assets/6b3f1538-8f73-42da-92d0-2d6435a9c6ae)
+
 
 ### 2. Assembly Specifications
 
 Click on the toggle button on "PCB Assembly" and a new set of options appears. Select standard as the PCBA type and choose Both Sides for the assembly. JLCPCB will add their own rails to the board, which can later be snapped off. Make sure to select "confirm parts placement" so you can confirm the placement before manufacturing. There are some ways to reduce costs: You can select to populate only a few (2 minimum) PCBs. You can also solder the buttons yourself and have JLCPCB only assemble the top side. Press confirm to continue.
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/b7206fe2-bb68-4f6c-b789-f745417a3a78)
+![grafik](https://github.com/user-attachments/assets/87b28312-1913-4985-89cf-805d13c0039c)
+
 
 ### 3. Assembly Details
 
-In the new window, click next to continue to the bill of materials. Here you need to add two files: The BOM contains the part designators and their LCSC order numbers. The CPL file contains the positions and rotations of these parts. You can use the ready-made file from the [production](https://github.com/CoretechR/OMOTE/tree/main/PCB/production) folder in the OMOTE repository:
-* [BOM.xlsx](https://github.com/CoretechR/OMOTE/tree/main/PCB/production/BOM.xlsx)
-* [CPL.csv](https://github.com/CoretechR/OMOTE/tree/main/PCB/production/CPL.csv)
+In the new window, click next to continue to the bill of materials. Here you need to add two files: The BOM contains the part designators and their LCSC order numbers. The CPL file contains the positions and rotations of these parts. You can use the ready-made file from the [production](https://github.com/OMOTE-Community/OMOTE-Hardware/tree/main/PCB/production) folder in the OMOTE repository:
+* [BOM.xlsx](https://github.com/OMOTE-Community/OMOTE-Hardware/tree/main/PCB/production/BOM.xlsx)
+* [CPL.csv](https://github.com/OMOTE-Community/OMOTE-Hardware/tree/main/PCB/production/CPL.csv)
 
 Click "Process BOM & CPL" to continue. 
 Now you should see a list of all parts, their cost and their availability status. It might happen, that a part is temporarily out of stock, like here: 
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/1da3e468-c336-4d5a-8f0a-f221f6ee5814)
+![grafik](https://github.com/user-attachments/assets/d80ae111-3896-4634-850a-d205d10349a5)
+
 
 In this case, LCSC offers this diode from different manufacturers. You can simply click on the part, select "search part" and pick a replacement. 
 
@@ -29,10 +32,12 @@ The IR-LED (D2) is special as it is a through-hole component and must be assembl
 
 After clicking next, you will see a 3D preview of the assembled PCB. The CPL.csv should already contain the correct part positions and rotations. You can still double-check the preview and compare it to the KiCad layout. 
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/ac9a289f-985b-44a7-ba02-1559e563a698)
+![grafik](https://github.com/user-attachments/assets/45e33225-aaac-4e8f-93c1-4e99f9a006b1)
+
 
 On the next page, you can check the cost and finally add the PCBA to your shopping cart. 
 
-![grafik](https://github.com/CoretechR/OMOTE/assets/13223470/11012005-1bc5-45d5-a4e5-fe008b40bd81)
+![grafik](https://github.com/user-attachments/assets/1fb489c2-44bc-4e4d-9659-abba668e698b)
+
 
 After ordering your assembled boards, a technician looks at your files and you will have a last chance to confirm the data before it is manufactured. If there are no questions or issues, the boards should be ready to ship after a week.
