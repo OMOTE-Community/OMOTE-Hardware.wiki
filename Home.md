@@ -1,4 +1,4 @@
-# Welcome to the OMOTE-Hardware wiki!
+# Welcome to the OMOTE Hardware wiki!
 
 ## Content
 ### <a href="https://github.com/OMOTE-Community/OMOTE-Hardware/wiki/Hardware">Hardware</a>
