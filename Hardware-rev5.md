@@ -14,7 +14,7 @@ As a DIY project, all hardware parts of the OMOTE are designed to be easy to sou
 ![grafik](https://github.com/user-attachments/assets/fe6771fc-730d-4bd4-afc8-de4220cdd303)
 
 
-This Wiki entry describes hardware revision 5. For revision 4, please check out the [earlier state of this entry](https://github.com/CoretechR/OMOTE/wiki/01-Hardware/ca638c4f862029cfbb9012b69cc7ef2b29c91800). 
+This Wiki entry describes hardware revision 5. For revision 4, please check out the [earlier state of this entry](https://github.com/OMOTE-Community/OMOTE-Hardware/wiki/Hardware-rev4). 
 
 # Circuit Board
 
